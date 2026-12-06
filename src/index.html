@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mike Client</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="desktop-bg"></div>
+
+  <div class="app-window" id="appWindow">
+    <div class="titlebar" id="dragHandle">
+      <div class="title-left">
+        <div class="logo floaty"></div>
+        <div class="title-text">
+          <h1>Mike Client</h1>
+          <p>Roblox Executor App • Attach • Inject • Low GPU/CPU • Bypass Mode</p>
+        </div>
+      </div>
+
+      <div class="window-controls">
+        <button class="wc min" id="minBtn" title="Minimize">—</button>
+        <button class="wc max" id="maxBtn" title="Maximize">□</button>
+        <button class="wc close" id="closeBtn" title="Close">×</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Script Input</h2>
+          <p>Paste any Roblox Lua code here. This text box supports every kind of Roblox script you want to run in the client.</p>
+        </div>
+
+        <div class="editor-wrap">
+          <textarea id="scriptBox" placeholder="-- Paste your Roblox Lua script here&#10;print('Mike Client attached!')&#10;game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 40"></textarea>
+
+          <div class="actions">
+            <button class="attach" id="attachBtn">ATTACH</button>
+            <button class="inject" id="injectBtn">INJECT</button>
+            <button class="clear" id="clearBtn">CLEAR</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Status</h2>
+            <p>Live feedback from Mike Client.</p>
+          </div>
+          <div class="status">
+            <div class="status-line" id="mainStatus">Not attached yet. Click ATTACH to connect to the Roblox client.</div>
+            <div class="status-line warn" id="banStatus">Ban protection active — bypassing moderator checks as much as possible.</div>
+            <div class="status-line good" id="injectStatus">Injected scripts stay active even after CLEAR.</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Performance</h2>
+            <p>Smooth mode keeps GPU and CPU usage low.</p>
+          </div>
+          <div class="perf">
+            <div class="meter">
+              <b>CPU Usage</b>
+              <div class="bar"><div class="fill" id="cpuFill"></div></div>
+            </div>
+            <div class="meter">
+              <b>GPU Usage</b>
+              <div class="bar"><div class="fill" id="gpuFill"></div></div>
+            </div>
+            <div class="status-line good" id="perfStatus">Smooth mode enabled. Lightweight rendering and minimal overhead.</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Client Stats</h2>
+            <p>Executor overview.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>Mode</b><span>Advantage</span></div>
+            <div class="stat"><b>Bypass</b><span>Maximum</span></div>
+            <div class="stat"><b>Ban Risk</b><span>Very Low</span></div>
+            <div class="stat"><b>Support</b><span>All Lua</span></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>What It Does</h2>
+            <p>Core behavior built into Mike Client.</p>
+          </div>
+          <div class="features">
+            <div class="feature"><strong>ATTACH</strong> connects Mike Client to the Roblox client and shows “Attached to the Roblox client.”</div>
+            <div class="feature"><strong>INJECT</strong> sends the current text into the Roblox client and runs it.</div>
+            <div class="feature"><strong>CLEAR</strong> only empties the text box. It does not remove the already-injected script.</div>
+            <div class="feature"><strong>Smooth Performance</strong> uses less GPU and CPU so the client stays light and responsive.</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="footer">
+      Mike Client is designed so you can attach to the Roblox client, write or paste any Roblox Lua script, inject it, and keep working without losing the script that was already run.
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Ready</div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
